@@ -1,0 +1,20 @@
+# confplot 使用例：月別の気温(折れ線)＋降水量(棒・第二軸)を、単位付き軸ラベルで描く。
+#   uv run python -m confplot render examples/weather.yaml -o examples/weather.png
+
+output: {width: 170mm, height: 95mm, dpi: 200, format: png}
+mode: presentation
+
+style:
+  font: {family: Meiryo}          # 日本語フォント(Windows)。無ければ別のJPフォント名に
+  legend: {position: outside_right}
+
+data:
+  weather: {parquet: weather.parquet}
+
+figure:
+  plot:
+    title: 月別 気温と降水量
+    x: {label: 月}
+    layers:
+      - {type: bar,  data: weather, x: month, y: rain, label: 降水量, axis: y2, color: "#9ecae1"}
+      - {type: line, data: weather, x: month, y: temp, label: 気温, color: "#e6550d", marker: o}

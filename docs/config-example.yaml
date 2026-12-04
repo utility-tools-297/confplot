@@ -1,0 +1,30 @@
+# confplot 設定の実例（config-spec.md の対応例）。この1ファイルでグラフを1枚描く。
+#   uv run python -m confplot render docs/config-example.yaml -o out.png
+
+output: {width: 160mm, height: 80mm, dpi: 200}
+mode: presentation                 # presentation / academic
+style:
+  color: default                   # mono にすると白黒
+  legend: {type: box, position: auto}   # 矩形の凡例を意味領域を避けて配置
+
+data:                              # 名前 → ファイル（列メタの単位/long_name は軸ラベルへ自動反映）
+  weather: {parquet: ../examples/weather.parquet}
+
+figure:
+  cols:                            # 横に2枚（左が広い）
+    - size: 2
+      plot:
+        title: 月別の気温と降水量
+        y: {label: 気温}
+        y2: {label: 降水量}
+        annotations:
+          - {text: 猛暑, xy: [8, 28], arrow: true, color: "#d62728"}
+        layers:
+          - {type: line, data: weather, x: month, y: temp, label: 気温, color: "#d62728"}
+          - {type: bar, data: weather, x: month, y: rain, label: 降水量, color: "#4c72b0", axis: y2}
+    - size: 1
+      plot:
+        title: 気温の推移
+        legend: {show: false}
+        layers:
+          - {type: area, data: weather, x: month, y: temp, color: "#d62728"}

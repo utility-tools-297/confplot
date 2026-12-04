@@ -1,0 +1,12 @@
+# 円(ドーナツ)グラフ＋凡例矩形（既定 type: box）。円は軸を埋めるので凡例は外側が綺麗。
+output: {width: 130mm, height: 95mm, dpi: 200}
+mode: presentation
+style:
+  font: {family: Meiryo}
+  legend: {type: box, position: outside_right}
+
+figure:
+  plot:
+    title: 店舗別の売上構成
+    layers:
+      - {type: pie, data: avoid_bar.parquet, x: cat, y: sales}

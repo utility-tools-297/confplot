@@ -1,0 +1,12 @@
+# 横棒(barh)。y=長文カテゴリ が y軸目盛として折り返される例（#2 の実証）。
+output: {width: 150mm, height: 90mm, dpi: 200}
+mode: presentation
+style:
+  font: {family: Meiryo}
+
+figure:
+  plot:
+    title: アンケート回答の分布（横棒）
+    x: {label: 回答者数}
+    layers:
+      - {type: barh, data: survey.parquet, x: value, y: category, color: "#74a9cf"}

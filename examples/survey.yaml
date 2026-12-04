@@ -1,0 +1,14 @@
+# 棒グラフの「長文カテゴリ」目盛ラベルが、目盛1つ分の幅に自動で折り返される例。
+#   uv run python -m confplot render examples/survey.yaml -o examples/survey.png
+
+output: {width: 150mm, height: 95mm, dpi: 200}
+mode: presentation
+style:
+  font: {family: Meiryo}
+
+figure:
+  plot:
+    title: アンケート回答の分布
+    y: {label: 回答者数}
+    layers:
+      - {type: bar, data: survey.parquet, x: category, y: value, color: "#74a9cf"}

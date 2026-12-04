@@ -1,0 +1,12 @@
+# 同一データ・スライド向け体裁(presentation)。フォントは既定(Noto Sans JP→Arial/Meiryo)。
+output: {width: 110mm, height: 85mm, dpi: 200}
+mode: presentation
+
+figure:
+  plot:
+    title: 手法別の正解率
+    y: {label: 正解率}
+    layers:
+      - {type: bar, data: results.parquet, x: method, y: accuracy, color: "#4c72b0"}
+      - {type: errorbar, data: results.parquet, x: method, y: accuracy, error: stderr,
+         color: black, fmt: none, capsize: 4}

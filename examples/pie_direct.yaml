@@ -1,0 +1,12 @@
+# 円グラフ＋直接ラベル（legend.type: direct）。凡例枠なしで系列名を楔の外周に同色で。
+output: {width: 110mm, height: 95mm, dpi: 200}
+mode: presentation
+style:
+  font: {family: Meiryo}
+  legend: {type: direct}
+
+figure:
+  plot:
+    title: 店舗別の売上構成
+    layers:
+      - {type: pie, data: avoid_bar.parquet, x: cat, y: sales}

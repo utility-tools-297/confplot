@@ -1,0 +1,14 @@
+# 同一データ・論文向け体裁(academic・白黒)。フォントは既定(Noto Serif JP→Times/游明朝)。
+output: {width: 110mm, height: 85mm, dpi: 200}
+mode: academic
+style:
+  color: mono
+
+figure:
+  plot:
+    title: 手法別の正解率
+    y: {label: 正解率}
+    layers:
+      - {type: bar, data: results.parquet, x: method, y: accuracy, color: "0.6"}
+      - {type: errorbar, data: results.parquet, x: method, y: accuracy, error: stderr,
+         color: black, fmt: none, capsize: 4}

@@ -1,0 +1,17 @@
+# 注釈(annotations)。指す点(xy)を与え、矢印あり/なしで注記。テキストは線を避けて配置される。
+output: {width: 140mm, height: 90mm, dpi: 200}
+mode: presentation
+style:
+  font: {family: Meiryo}
+
+figure:
+  plot:
+    title: 指標の推移
+    x: {label: 時点}
+    y: {label: 値}
+    annotations:
+      - {text: 最高値, xy: [10, 9.5], arrow: true, color: "#d62728"}
+      - {text: 交差点, xy: [5, 8.25], arrow: true}
+    layers:
+      - {type: line, data: avoid_line.parquet, x: x, y: a, label: 指標A}
+      - {type: line, data: avoid_line.parquet, x: x, y: b, label: 指標B}

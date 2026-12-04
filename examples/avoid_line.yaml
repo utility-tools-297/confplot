@@ -1,0 +1,14 @@
+# 凡例の意味領域回避（折れ線）。線はどこも意味あり＝空いた領域(下部)へ凡例が寄る。
+output: {width: 130mm, height: 90mm, dpi: 200}
+mode: presentation
+style:
+  font: {family: Meiryo}
+
+figure:
+  plot:
+    title: 指標の推移
+    x: {label: 時点}
+    y: {label: 値}
+    layers:
+      - {type: line, data: avoid_line.parquet, x: x, y: a, label: 指標A}
+      - {type: line, data: avoid_line.parquet, x: x, y: b, label: 指標B}

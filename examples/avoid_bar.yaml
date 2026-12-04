@@ -1,0 +1,12 @@
+# 凡例の意味領域回避（棒）。棒の上端だけが意味あり＝凡例は低い棒の上(右上)へ寄る。
+output: {width: 130mm, height: 90mm, dpi: 200}
+mode: presentation
+style:
+  font: {family: Meiryo}
+
+figure:
+  plot:
+    title: 店舗別の売上
+    y: {label: 売上}
+    layers:
+      - {type: bar, data: avoid_bar.parquet, x: cat, y: sales, color: "#4c72b0", label: 売上}

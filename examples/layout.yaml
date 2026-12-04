@@ -1,0 +1,26 @@
+# レイアウト(cols=横に2枚)＋収めるエンジン(左の長いタイトルが自動で折り返される)の例。
+#   uv run python -m confplot render examples/layout.yaml -o examples/layout.png
+
+output: {width: 210mm, height: 85mm, dpi: 200}
+mode: presentation
+style:
+  font: {family: Meiryo}
+  legend: {position: outside_right}
+
+data:
+  weather: {parquet: weather.parquet}
+
+figure:
+  cols:                       # 横に2枚並べる（幅比 1:1）
+    - size: 1
+      plot:
+        title: とても長いタイトルの例：これは指定した幅に収まるよう自動で折り返されるかを検証する文章です
+        x: {label: 月}
+        layers:
+          - {type: bar, data: weather, x: month, y: rain, color: "#9ecae1"}
+    - size: 1
+      plot:
+        title: 気温の推移
+        x: {label: 月}
+        layers:
+          - {type: line, data: weather, x: month, y: temp, color: "#e6550d", marker: o}
